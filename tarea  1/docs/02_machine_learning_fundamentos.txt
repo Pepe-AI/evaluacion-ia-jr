@@ -1,0 +1,29 @@
+Fundamentos de Machine Learning
+
+El Machine Learning o Aprendizaje Automático es una subdisciplina de la Inteligencia Artificial que permite a las computadoras aprender y mejorar su rendimiento sin ser programadas explícitamente para cada tarea específica. En lugar de seguir instrucciones fijas, los sistemas de ML identifican patrones en los datos y toman decisiones basadas en esos patrones.
+
+Tipos de Aprendizaje
+
+Aprendizaje Supervisado: Es el tipo más común de ML. El algoritmo aprende de un conjunto de datos etiquetados, donde cada ejemplo tiene una entrada y su salida correcta correspondiente. Por ejemplo, un sistema que clasifica correos como spam o no spam aprende de miles de ejemplos previamente clasificados. Los algoritmos populares incluyen regresión lineal, árboles de decisión y máquinas de vectores de soporte.
+
+Aprendizaje No Supervisado: Aquí el algoritmo trabaja con datos sin etiquetas, buscando patrones ocultos o estructuras intrínsecas. La agrupación (clustering) es un ejemplo común, donde el algoritmo agrupa datos similares sin conocer previamente las categorías. K-means y análisis de componentes principales son técnicas representativas.
+
+Aprendizaje por Refuerzo: El agente aprende mediante ensayo y error, recibiendo recompensas o penalizaciones por sus acciones. Este enfoque ha sido fundamental en el desarrollo de sistemas que juegan ajedrez, Go o videojuegos a nivel sobrehumano.
+
+El Proceso de Machine Learning
+
+El desarrollo de un modelo de ML sigue varios pasos: primero, se recopilan y preparan los datos, limpiándolos y transformándolos al formato adecuado. Luego, se selecciona un algoritmo apropiado para el problema y se entrena el modelo con los datos de entrenamiento.
+
+Durante el entrenamiento, el modelo ajusta sus parámetros internos para minimizar el error en sus predicciones. Posteriormente, se evalúa el rendimiento del modelo con datos de prueba que no vio durante el entrenamiento. Finalmente, si el rendimiento es satisfactorio, se despliega el modelo en producción.
+
+Conceptos Clave
+
+Sobreajuste (Overfitting): Ocurre cuando el modelo aprende demasiado bien los datos de entrenamiento, incluyendo el ruido, y falla al generalizar a datos nuevos.
+
+Subajuste (Underfitting): El modelo es demasiado simple y no captura los patrones subyacentes en los datos.
+
+Validación Cruzada: Técnica para evaluar el rendimiento del modelo de manera más robusta, dividiendo los datos en múltiples conjuntos de entrenamiento y validación.
+
+Aplicaciones Prácticas
+
+El ML se utiliza en sistemas de recomendación como Netflix o Amazon, en diagnóstico médico asistido por computadora, en vehículos autónomos para la detección de objetos, en análisis predictivo financiero y en muchas otras aplicaciones que transforman industrias completas.

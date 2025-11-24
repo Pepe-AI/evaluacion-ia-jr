@@ -1,0 +1,35 @@
+Procesamiento del Lenguaje Natural
+
+El Procesamiento del Lenguaje Natural (PLN o NLP por sus siglas en inglés) es una rama de la inteligencia artificial que se centra en la interacción entre computadoras y el lenguaje humano. Su objetivo es permitir que las máquinas comprendan, interpreten y generen lenguaje de manera útil y significativa.
+
+Desafíos del Lenguaje Natural
+
+El lenguaje humano es inherentemente complejo y ambiguo. Las palabras pueden tener múltiples significados según el contexto, las frases pueden interpretarse de diferentes maneras, y existen reglas gramaticales complejas que varían entre idiomas. Además, el lenguaje está lleno de expresiones idiomáticas, sarcasmo y referencias culturales que son difíciles de captar para las máquinas.
+
+La polisemia (palabras con múltiples significados), la sinonimia (diferentes palabras con el mismo significado) y las dependencias contextuales hacen que el PLN sea un desafío técnico significativo.
+
+Tareas Fundamentales del PLN
+
+Análisis Sintáctico: Identifica la estructura gramatical de las oraciones, determinando cómo se relacionan las palabras entre sí. Esto incluye el etiquetado de partes del discurso (sustantivos, verbos, adjetivos) y el análisis de dependencias.
+
+Análisis Semántico: Va más allá de la estructura para comprender el significado de las palabras y oraciones en su contexto. Incluye la desambiguación del sentido de las palabras y el reconocimiento de entidades nombradas (personas, lugares, organizaciones).
+
+Análisis de Sentimientos: Determina la actitud emocional expresada en un texto, clasificándolo como positivo, negativo o neutral. Es ampliamente utilizado para monitorear opiniones en redes sociales y reseñas de productos.
+
+Técnicas y Tecnologías
+
+Tokenización: Proceso de dividir el texto en unidades más pequeñas llamadas tokens, que pueden ser palabras, subpalabras o caracteres. Es el primer paso en casi cualquier tarea de PLN.
+
+Embeddings de Palabras: Representaciones vectoriales densas de palabras que capturan relaciones semánticas. Word2Vec, GloVe y más recientemente embeddings contextuales como los de BERT han transformado cómo las máquinas representan el lenguaje.
+
+Modelos de Lenguaje: Sistemas que aprenden la probabilidad de secuencias de palabras. Los modelos transformer como GPT, BERT y sus variantes han establecido nuevos estándares en múltiples tareas de PLN.
+
+Aplicaciones Prácticas
+
+El PLN impulsa asistentes virtuales como Siri y Alexa, sistemas de traducción automática como Google Translate, chatbots de servicio al cliente, resumen automático de documentos, corrección gramatical y ortográfica, y sistemas de búsqueda semántica.
+
+En el ámbito empresarial, el PLN se utiliza para analizar documentos legales, extraer información de contratos, clasificar tickets de soporte y analizar tendencias en redes sociales. En medicina, ayuda a procesar historiales clínicos y literatura científica para apoyar diagnósticos y descubrimientos.
+
+El Futuro del PLN
+
+Los avances recientes en modelos de lenguaje grandes (LLMs) han demostrado capacidades emergentes sorprendentes, como razonamiento de sentido común y generación creativa. Sin embargo, persisten desafíos importantes como el sesgo en los datos de entrenamiento, la interpretabilidad de los modelos y el alto costo computacional del entrenamiento.

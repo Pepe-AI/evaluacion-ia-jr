@@ -1,0 +1,33 @@
+Redes Neuronales Artificiales
+
+Las redes neuronales artificiales son modelos computacionales inspirados en la estructura y funcionamiento del cerebro humano. Constituyen la base del aprendizaje profundo (Deep Learning) y han revolucionado el campo de la inteligencia artificial en la última década.
+
+Estructura Básica
+
+Una red neuronal está compuesta por capas de nodos interconectados llamados neuronas artificiales. Cada neurona recibe múltiples entradas, las procesa mediante una función matemática y produce una salida que se transmite a las neuronas de la siguiente capa.
+
+Capa de Entrada: Recibe los datos sin procesar, como píxeles de una imagen o palabras de un texto.
+
+Capas Ocultas: Realizan el procesamiento intermedio, extrayendo características cada vez más abstractas de los datos. Las redes profundas tienen múltiples capas ocultas.
+
+Capa de Salida: Produce el resultado final, como una clasificación o una predicción numérica.
+
+Funcionamiento
+
+Cada conexión entre neuronas tiene un peso asociado que determina la importancia de esa conexión. Durante el entrenamiento, estos pesos se ajustan mediante un proceso llamado retropropagación (backpropagation), que calcula el error del modelo y distribuye la responsabilidad de ese error hacia atrás a través de la red.
+
+Las neuronas utilizan funciones de activación como ReLU, sigmoid o tanh para introducir no linealidad en el modelo, permitiendo que la red aprenda relaciones complejas entre los datos de entrada y salida.
+
+Tipos de Redes Neuronales
+
+Redes Neuronales Convolucionales (CNN): Especializadas en procesamiento de imágenes. Utilizan operaciones de convolución para detectar características espaciales como bordes, texturas y formas. Son fundamentales en reconocimiento facial, clasificación de imágenes médicas y vehículos autónomos.
+
+Redes Neuronales Recurrentes (RNN): Diseñadas para datos secuenciales como texto o series temporales. Tienen conexiones que forman ciclos, permitiendo que la información persista. Las variantes LSTM y GRU han mejorado significativamente su capacidad para manejar dependencias a largo plazo.
+
+Transformers: Arquitectura revolucionaria introducida en 2017 que utiliza mecanismos de atención para procesar secuencias completas de manera paralela. Han dominado el procesamiento del lenguaje natural y son la base de modelos como GPT y BERT.
+
+Ventajas y Desafíos
+
+Las redes neuronales pueden aprender representaciones jerárquicas complejas y manejar grandes volúmenes de datos no estructurados. Sin embargo, requieren cantidades significativas de datos de entrenamiento y poder computacional, especialmente las redes profundas.
+
+Además, a menudo funcionan como "cajas negras", dificultando la interpretación de cómo llegan a sus decisiones. La investigación en IA explicable busca abordar esta limitación, desarrollando técnicas para entender y visualizar el funcionamiento interno de las redes neuronales.

@@ -1,0 +1,8 @@
+# Dependencias para Tarea 3: Integración con Google Gemini
+# Instalación: pip install -r requirements.txt
+
+# API de Google Generative AI (Gemini)
+google-generativeai>=0.3.0
+
+# Utilidades opcionales pero recomendadas
+python-dotenv>=1.0.0  # Para manejar variables de entorno desde archivo .env

@@ -1,0 +1,29 @@
+¿Qué es la Inteligencia Artificial?
+
+La Inteligencia Artificial (IA) es una rama de la informática que se centra en crear sistemas capaces de realizar tareas que normalmente requieren inteligencia humana. Estas tareas incluyen el aprendizaje, el razonamiento, la resolución de problemas, la percepción y el procesamiento del lenguaje natural.
+
+Historia y Evolución
+
+El término "Inteligencia Artificial" fue acuñado por John McCarthy en 1956 durante la Conferencia de Dartmouth, considerada el nacimiento oficial de la IA como campo de estudio. Desde entonces, la IA ha experimentado varios períodos de entusiasmo y decepción, conocidos como "veranos" e "inviernos" de la IA.
+
+En las últimas dos décadas, gracias al aumento exponencial del poder computacional y la disponibilidad masiva de datos, la IA ha experimentado un renacimiento sin precedentes. Los avances en aprendizaje profundo han permitido logros que antes parecían imposibles.
+
+Tipos de Inteligencia Artificial
+
+Existen dos categorías principales de IA:
+
+IA Débil (Narrow AI): Sistemas diseñados para realizar tareas específicas, como reconocimiento facial, asistentes virtuales o sistemas de recomendación. Esta es la IA que utilizamos actualmente en aplicaciones cotidianas.
+
+IA Fuerte (General AI): Sistemas hipotéticos con capacidades cognitivas equivalentes o superiores a las humanas en todos los dominios. Aunque es objeto de mucha investigación, aún no existe una verdadera IA fuerte.
+
+Componentes Fundamentales
+
+La IA moderna se basa en varios componentes clave: algoritmos de aprendizaje automático que permiten a las máquinas aprender de los datos, redes neuronales artificiales inspiradas en el cerebro humano, y grandes conjuntos de datos para entrenar estos sistemas.
+
+El procesamiento del lenguaje natural permite a las máquinas entender y generar texto humano, mientras que la visión por computadora les permite interpretar imágenes y videos. Estos componentes trabajan juntos para crear sistemas de IA cada vez más sofisticados.
+
+Impacto en la Sociedad
+
+La IA está transformando prácticamente todos los sectores de la economía, desde la medicina hasta el transporte, pasando por la educación y el entretenimiento. Sin embargo, también plantea importantes desafíos éticos y sociales, como la privacidad de los datos, el sesgo algorítmico y el impacto en el empleo.
+
+Es fundamental desarrollar la IA de manera responsable, asegurando que sus beneficios se distribuyan equitativamente y que se minimicen sus riesgos potenciales.

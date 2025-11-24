@@ -1,0 +1,273 @@
+{
+  "name": "Tarea 4: Resumen de Comentarios con LLM",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "7b4b3c8a-1d6e-4f5a-9c7b-8e2f3a4b5c6d",
+      "name": "Trigger Manual",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        250,
+        300
+      ],
+      "notes": "Trigger manual para iniciar el flujo. Puede ser reemplazado por Schedule Trigger para ejecución automática."
+    },
+    {
+      "parameters": {
+        "url": "https://jsonplaceholder.typicode.com/comments",
+        "options": {}
+      },
+      "id": "8c5d4e9b-2e7f-4a6b-0d8c-9f3a4b5c6d7e",
+      "name": "Obtener Comentarios API",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        450,
+        300
+      ],
+      "notes": "Obtiene todos los comentarios de la API pública JSONPlaceholder. Retorna aproximadamente 500 comentarios."
+    },
+    {
+      "parameters": {
+        "jsCode": "// ============================================\n// PROCESAMIENTO DE COMENTARIOS\n// ============================================\n// Este nodo agrupa los comentarios por postId y\n// prepara el texto para ser resumido por OpenAI\n\n// Obtener todos los comentarios del nodo anterior\nconst allComments = $input.all();\n\n// Validar que hay datos\nif (!allComments || allComments.length === 0) {\n  throw new Error('No se recibieron comentarios de la API');\n}\n\n// Agrupar comentarios por postId\nconst commentsByPost = {};\n\nfor (const item of allComments) {\n  const comment = item.json;\n  const postId = comment.postId;\n  \n  if (!commentsByPost[postId]) {\n    commentsByPost[postId] = [];\n  }\n  \n  commentsByPost[postId].push({\n    name: comment.name,\n    email: comment.email,\n    body: comment.body\n  });\n}\n\n// Preparar datos para procesamiento\n// Limitamos a los primeros 5 posts para no exceder límites de OpenAI\nconst postsToProcess = Object.keys(commentsByPost)\n  .map(Number)\n  .sort((a, b) => a - b)\n  .slice(0, 5);\n\nconst results = [];\n\nfor (const postId of postsToProcess) {\n  const comments = commentsByPost[postId];\n  \n  // Crear texto formateado de los comentarios\n  let commentsText = comments.map((comment, index) => {\n    // Limitar cada comentario a 200 caracteres para no exceder tokens\n    const body = comment.body.substring(0, 200);\n    return `${index + 1}. ${comment.name}\\n   Email: ${comment.email}\\n   Comentario: ${body}...`;\n  }).join('\\n\\n');\n  \n  results.push({\n    postId: postId,\n    numComments: comments.length,\n    commentsText: commentsText\n  });\n}\n\n// Retornar datos procesados\nreturn results.map(result => ({\n  json: result\n}));"
+      },
+      "id": "9d6e5f0c-3f8a-4b7c-1e9d-0a4b5c6d7e8f",
+      "name": "Procesar Comentarios",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        650,
+        300
+      ],
+      "notes": "Agrupa comentarios por postId y prepara el texto para OpenAI. Limita a 5 posts para optimizar costos."
+    },
+    {
+      "parameters": {
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "httpHeaderAuth",
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp:generateContent",
+        "method": "POST",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"contents\": [\n    {\n      \"parts\": [\n        {\n          \"text\": \"Eres un asistente experto en resumir comentarios de usuarios. Debes crear resúmenes concisos, informativos y objetivos. Identifica los temas principales, opiniones comunes y puntos importantes mencionados en los comentarios. Mantén un tono profesional y neutral.\\n\\nResume los siguientes comentarios del Post ID {{ $json.postId }} ({{ $json.numComments }} comentarios en total):\\n\\n{{ $json.commentsText }}\\n\\nProporciona un resumen conciso de máximo 3-4 oraciones que capture los temas principales y el sentimiento general.\"\n        }\n      ]\n    }\n  ],\n  \"generationConfig\": {\n    \"temperature\": 0.7,\n    \"maxOutputTokens\": 200,\n    \"topP\": 0.95\n  }\n}",
+        "options": {}
+      },
+      "id": "0e7f6a1d-4c9b-5d8e-2f0a-1b5c6d7e8f9a",
+      "name": "Resumir con Gemini",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        850,
+        300
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "1",
+          "name": "Gemini API"
+        }
+      },
+      "notes": "Envía los comentarios a Google Gemini 2.0 Flash para generar un resumen inteligente. Usa maxOutputTokens=200 para controlar la salida."
+    },
+    {
+      "parameters": {
+        "jsCode": "// ============================================\n// EXTRAER RESUMEN DE RESPUESTA GEMINI\n// ============================================\n// Este nodo extrae el texto del resumen generado\n// por Gemini y prepara los datos para Google Sheets\n\nconst items = $input.all();\nconst results = [];\n\nfor (const item of items) {\n  try {\n    // Validar que la respuesta de Gemini sea válida\n    if (!item.json.candidates || !item.json.candidates[0]) {\n      throw new Error('Respuesta inválida de Gemini');\n    }\n    \n    // Extraer el resumen del contenido generado\n    const candidate = item.json.candidates[0];\n    const summary = candidate.content.parts[0].text;\n    \n    // Obtener datos del post original (están en el input previo)\n    const postId = $('Procesar Comentarios').item.json.postId || 'N/A';\n    const numComments = $('Procesar Comentarios').item.json.numComments || 0;\n    \n    // Crear timestamp\n    const timestamp = new Date().toISOString();\n    \n    // Calcular tokens usados (Gemini retorna esta info)\n    const tokensUsed = item.json.usageMetadata ? \n      (item.json.usageMetadata.promptTokenCount + item.json.usageMetadata.candidatesTokenCount) : 0;\n    \n    // Preparar datos para Google Sheets\n    results.push({\n      json: {\n        postId: postId,\n        numComments: numComments,\n        summary: summary.trim(),\n        timestamp: timestamp,\n        model: 'gemini-2.0-flash-exp',\n        tokensUsed: tokensUsed\n      }\n    });\n    \n  } catch (error) {\n    console.error(`Error procesando item: ${error.message}`);\n    // Continuar con el siguiente item en caso de error\n    results.push({\n      json: {\n        postId: 'ERROR',\n        numComments: 0,\n        summary: `Error al procesar: ${error.message}`,\n        timestamp: new Date().toISOString(),\n        model: 'N/A',\n        tokensUsed: 0\n      }\n    });\n  }\n}\n\nreturn results;"
+      },
+      "id": "1f8a7b2e-5d0c-6e9f-3a1b-2c6d7e8f9a0b",
+      "name": "Extraer Resumen",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1050,
+        300
+      ],
+      "notes": "Extrae el texto del resumen de la respuesta de Gemini y prepara los datos en el formato correcto para Google Sheets."
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "postId": "={{ $json.postId }}",
+            "numComments": "={{ $json.numComments }}",
+            "summary": "={{ $json.summary }}",
+            "timestamp": "={{ $json.timestamp }}",
+            "model": "={{ $json.model }}",
+            "tokensUsed": "={{ $json.tokensUsed }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "postId",
+              "displayName": "Post ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "numComments",
+              "displayName": "Num Comentarios",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "summary",
+              "displayName": "Resumen",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "timestamp",
+              "displayName": "Timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "model",
+              "displayName": "Modelo",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "tokensUsed",
+              "displayName": "Tokens Usados",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "2a9b8c3f-6e1d-7f0a-4b2c-3d7e8f9a0b1c",
+      "name": "Guardar en Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1250,
+        300
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "1",
+          "name": "Google Sheets Account"
+        }
+      },
+      "notes": "Guarda los resúmenes en Google Sheets. Incluye Post ID, número de comentarios, resumen, timestamp, modelo usado y tokens consumidos."
+    }
+  ],
+  "connections": {
+    "Trigger Manual": {
+      "main": [
+        [
+          {
+            "node": "Obtener Comentarios API",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Obtener Comentarios API": {
+      "main": [
+        [
+          {
+            "node": "Procesar Comentarios",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Procesar Comentarios": {
+      "main": [
+        [
+          {
+            "node": "Resumir con Gemini",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Resumir con Gemini": {
+      "main": [
+        [
+          {
+            "node": "Extraer Resumen",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extraer Resumen": {
+      "main": [
+        [
+          {
+            "node": "Guardar en Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "tags": [
+    {
+      "createdAt": "2024-11-22T10:00:00.000Z",
+      "updatedAt": "2024-11-22T10:00:00.000Z",
+      "id": "1",
+      "name": "AI"
+    },
+    {
+      "createdAt": "2024-11-22T10:00:00.000Z",
+      "updatedAt": "2024-11-22T10:00:00.000Z",
+      "id": "2",
+      "name": "API Integration"
+    },
+    {
+      "createdAt": "2024-11-22T10:00:00.000Z",
+      "updatedAt": "2024-11-22T10:00:00.000Z",
+      "id": "3",
+      "name": "Data Processing"
+    }
+  ],
+  "meta": {
+    "instanceId": "tarea4-evaluation"
+  },
+  "id": "tarea4_resumen_comentarios_llm",
+  "versionId": "1.0.0"
+}

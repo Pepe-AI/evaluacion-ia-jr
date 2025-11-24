@@ -1,0 +1,11 @@
+# Dependencias para Tarea 2: Simulación de Flujo MCP
+# ======================================================
+
+# Google Generative AI SDK para interactuar con Gemini
+google-generativeai==0.8.3
+
+# Requests para hacer peticiones HTTP a APIs externas
+requests==2.31.0
+
+# Python-dotenv para cargar variables de entorno desde archivo .env
+python-dotenv==1.0.0
